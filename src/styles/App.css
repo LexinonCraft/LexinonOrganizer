@@ -1,0 +1,45 @@
+@import 'common.css';
+
+.app-flex {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    justify-content: center;
+    align-items: stretch;
+}
+
+.app {
+    font-family: Roboto, Arial;
+    width: 70%;
+    min-width: 1300px;
+    margin-top: 30px;
+    margin-bottom: 30px;
+    background-color: white;
+    border: 0.5px solid gray;
+    border-radius: 15px;
+    box-shadow: rgba(128, 128, 128, 0.4) 2px 2px 7px 7px;
+    display: flex;
+}
+
+@media (max-width: 1400px) {
+    .app {
+        width: 100%;
+        min-width: 0;
+        margin: 0;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+    }
+}
+
+.app-sidebar {
+    border-right: 0.5px solid gray;
+    width: 450px;
+}
+
+h1 {
+    font-size: 50px;
+}

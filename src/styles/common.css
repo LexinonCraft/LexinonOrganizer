@@ -1,0 +1,42 @@
+* {
+    font-size: 20px;
+}
+
+body {
+    background-color: lightgray;
+}
+
+.btn {
+    background-color: rgb(90, 116, 163);
+    color: white;
+    font-size: 16px;
+    padding: 10px;
+    border: 0.5px solid rgb(70, 89, 124);
+    border-radius: 4px;
+    transition: background-color 0.1s;
+}
+
+.btn:hover {
+    background-color: rgb(123, 147, 190);
+}
+
+.btn:active {
+    background-color: rgb(145, 174, 228);
+}
+
+.btn-red {
+    background-color: rgb(141, 76, 76);
+    border: 0.5px solid rgb(100, 41, 41);
+}
+
+.btn-red:hover {
+    background-color: rgb(160, 106, 106);
+}
+
+.btn-red:active {
+    background-color: rgb(201, 164, 164);
+}
+
+.no-select {
+    user-select: none;
+}

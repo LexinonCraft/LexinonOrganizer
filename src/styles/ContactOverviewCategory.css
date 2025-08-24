@@ -1,0 +1,24 @@
+.coverw-cat {
+    min-width: 500px;
+    flex: 1;
+}
+
+.coverw-cat h3 {
+    font-size: 27px;
+    margin: 0;
+}
+
+.coverw-cat-box {
+    border: 0.5px solid gray;
+    border-radius: 15px;
+    /*padding: 16px;*/
+}
+
+.coverw-cat-entry {
+    padding: 16px;
+    overflow-wrap: break-word;
+}
+
+.coverw-cat-entry-nb {
+    border-bottom: 0.5px solid gray;
+}

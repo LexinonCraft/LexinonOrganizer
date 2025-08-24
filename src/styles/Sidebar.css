@@ -1,0 +1,37 @@
+.sidebar {
+    border-right: 0.5px solid gray;
+    width: 450px;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    overflow-y: hidden;
+}
+
+.sidebar-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px;
+}
+
+.sidebar-title {
+    display: inline-block;
+    margin: 0;
+    user-select: none;
+}
+
+.sidebar-list {
+    flex: 1;
+    overflow-y: scroll;
+}
+
+.sidebar-list-inner {
+    padding-left: 24px;
+    padding-right: 24px;
+}
+
+.sidebar-list-nothing {
+    color: gray;
+    font-style: italic;
+    text-align: center;
+}

@@ -1,0 +1,112 @@
+.cedit {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    padding: 48px;
+    overflow-y: scroll;
+}
+
+.cedit h2 {
+    font-size: 36px;
+    margin: 0;
+    user-select: none;
+}
+
+.cedit h3 {
+    font-size: 27px;
+    margin: 0;
+    user-select: none;
+}
+
+.cedit-section {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.cedit-section-box {
+    border: 0.5px solid gray;
+    border-radius: 15px;
+}
+
+.cedit-general-entry {
+    padding: 16px;
+    overflow-wrap: break-word;
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 15px;
+}
+
+.cedit label {
+    font-weight: bold;
+    user-select: none;
+    align-self: center;
+}
+
+.cedit input {
+    border: none;
+    border-radius: 3px;
+    background-color: lightgray;
+    padding: 5px;
+}
+
+.cedit-general-entry-note textarea {
+    border: none;
+    border-radius: 3px;
+    background-color: lightgray;
+    padding: 5px;
+    resize: vertical;
+    flex: 1;
+    height: 100px;
+}
+
+.cedit-general-entry-note {
+    grid-template-columns: 1fr;
+    grid-template-rows: auto auto;
+    gap: 0;
+}
+
+.cedit-general-note {
+    display: flex;
+}
+
+.cedit-simple-entry {
+    padding: 16px;
+    display: grid;
+    grid-template-columns: 150px 1fr 100px;
+    gap: 15px;
+}
+
+.cedit-address-entry {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.cedit-address-fields {
+    display: grid;
+    grid-template-columns: 150px 1fr;
+    gap: 15px;
+}
+
+.cedit-address-delete {
+    display: grid;
+}
+
+.cedit-entry-nb {
+    border-bottom: 0.5px solid gray;
+}
+
+.cedit-noentries {
+    text-align: center;
+    padding: 16px;
+    color: gray;
+    font-style: italic;
+}
+
+.cedit-actions {
+    display: flex;
+    gap: 15px;
+}
