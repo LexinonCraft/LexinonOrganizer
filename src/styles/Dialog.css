@@ -1,4 +1,4 @@
-.dmodal {
+.dialog {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -9,7 +9,7 @@
     align-items: center;
 }
 
-.dmodal-bg {
+.dialog-bg {
     position: absolute;
     top: 0;
     bottom: 0;
@@ -19,7 +19,7 @@
     opacity: 60%;
 }
 
-.dmodal-window {
+.dialog-window {
     width: 600px;
     padding: 16px;
     background-color: white;
@@ -30,11 +30,7 @@
     flex-direction: column;
 }
 
-.dmodal-message {
-    user-select: none;
-}
-
-.dmodal-buttons {
+.dialog-buttons {
     display: flex;
     justify-content: end;
     gap: 15px;

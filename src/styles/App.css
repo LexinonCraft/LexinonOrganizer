@@ -40,6 +40,17 @@
     width: 450px;
 }
 
+.app-main {
+    flex: 1;
+    overflow-y: scroll;
+}
+
+.app-selectmsg {
+    color: gray;
+    font-style: italic;
+    padding: 25px;
+}
+
 h1 {
     font-size: 50px;
 }

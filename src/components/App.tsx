@@ -1,63 +1,155 @@
-import { useEffect, useState } from "react"
+import { useState } from "react"
 import { Contact } from "../logic"
 import "../styles/App.css"
 import Sidebar from "./Sidebar"
 import ContactOverview from "./ContactOverview"
-import DeleteModal from "./DeleteModal"
 import ContactEditor from "./ContactEditor"
+import Dialog from "./Dialog"
+import useLocalStorage from "../hooks/useLocalStorage"
 
 export default function App() {
-    const [contacts, setContacts] = useState<Contact[]>(() => {
-        let data = localStorage.getItem("contacts")
-        if (data)
-            return JSON.parse(data)
-        else
-            return []
-    })
+    const [contacts, setContacts] = useLocalStorage<Contact[]>("CONTACTS", [])
     const [selectedContact, setSelectedContact] = useState<Contact>()
-    const [editing, setEditing] = useState(false)
-    const [showDeleteModal, setShowDeleteModal] = useState(false)
+    const [isEditing, setIsEditing] = useState(false)
+    const [isNew, setIsNew] = useState(false)
+    const [showDiscardDialog, setShowDiscardDialog] = useState(false)
+    const [showDeleteDialog, setShowDeleteDialog] = useState(false)
+    const [showNameWarning, setShowNameWarning] = useState(false)
+    const [afterDiscard, setAfterDiscard] = useState<((_: boolean) => void)>()
 
-    const [isNewTest, setIsNewTest] = useState(false)
-
-    useEffect(() => {
-        localStorage.setItem("contacts", JSON.stringify(contacts))
-    }, [contacts])
-
-    function addContact() {
-        let newContact = new Contact()
-        setContacts(oldContacts => [...oldContacts, newContact])
-        setSelectedContact(newContact)
-        setIsNewTest(true)
-        setEditing(true)
-    }
-    function updateContact(newContact: Contact) {
-        setContacts(oldContacts => {
-            return oldContacts.map(oldContact => oldContact === selectedContact ? newContact : oldContact)
+    function requestCloseEditor(): Promise<boolean> {
+        return new Promise((resolve, _) => {
+            if (isEditing) {
+                setAfterDiscard(() => resolve)
+                setShowDiscardDialog(true)
+            }
+            else
+                resolve(true)
         })
-        setSelectedContact(newContact)
     }
-    function deleteContact() {
-        setContacts(oldContacts => {
-            return oldContacts.filter(contact => contact !== selectedContact)
-        })
+
+    async function onAdd() {
+        if (!(await requestCloseEditor()))
+            return
+
+        setSelectedContact(new Contact())
+        setIsEditing(true)
+        setIsNew(true)
+    }
+
+    async function onSelect(contact: Contact) {
+        if (!(await requestCloseEditor()))
+            return
+
+        setSelectedContact(contact)
+        setIsEditing(false)
+        setIsNew(false)
+    }
+
+    function onEdit() {
+        setIsEditing(true)
+    }
+
+    function onSaveAndQuit(contact: Contact) {
+        if (contact.firstName.trim().length == 0 && contact.lastName.trim().length == 0) {
+            setShowNameWarning(true)
+            return
+        }
+
+        if (isNew) {
+            if (selectedContact)
+                setContacts(oldContacts => [...oldContacts, contact])
+            setIsNew(false)
+        } else {
+            if (selectedContact)
+                setContacts(oldContacts => oldContacts.map(other => selectedContact == other ? contact : other))
+        }
+        setSelectedContact(contact)
+        setIsEditing(false)
+    }
+
+    function onDiscardChanges() {
+        setShowDiscardDialog(true)
+    }
+
+    function onDelete() {
+        setShowDeleteDialog(true)
+    }
+
+    function onConfirmDiscard() {
+        setShowDiscardDialog(false)
+        setIsEditing(false)
+        if (isNew) {
+            setSelectedContact(undefined)
+            setIsNew(false)
+        }
+        if (afterDiscard) {
+            afterDiscard(true)
+            setAfterDiscard(undefined)
+        }
+    }
+
+    function onCancelDiscard() {
+        setShowDiscardDialog(false)
+        if (afterDiscard) {
+            afterDiscard(false)
+            setAfterDiscard(undefined)
+        }
+    }
+
+    function onConfirmDelete() {
+        setContacts(oldContacts => oldContacts.filter(other => selectedContact != other))
         setSelectedContact(undefined)
+        setShowDeleteDialog(false)
+    }
+
+    function onCancelDelete() {
+        setShowDeleteDialog(false)
+    }
+
+    function onOkayNameWarning() {
+        setShowNameWarning(false)
     }
 
     return (
         <div className="app-flex">
             <div className="app">
-                <Sidebar addContact={addContact} selected={selectedContact} selectContact={contact => {setSelectedContact(contact); setEditing(false)}} contacts={contacts} />
-                {contacts.length != 0 &&
-                (editing ?
-                    (selectedContact &&
-                        <ContactEditor contact={selectedContact} isNew={isNewTest} saveAndQuit={contact => {updateContact(contact); setEditing(false)}} discardChanges={() => setEditing(false)} />
-                    )
-                :
-                    <ContactOverview key={selectedContact ? selectedContact.uuid : "none"} contact={selectedContact} edit={() => {setEditing(true); setIsNewTest(false)}} handleDelete={() => setShowDeleteModal(true)} />
-                )}
-                {showDeleteModal &&
-                    <DeleteModal name={selectedContact ? selectedContact.firstName + " " + selectedContact.lastName : ""} onConfirm={() => {deleteContact(); setShowDeleteModal(false)}} onCancel={() => setShowDeleteModal(false)} />
+                <Sidebar addContact={onAdd} selected={selectedContact} selectContact={onSelect} contacts={contacts} showNewContact={isNew} />
+                <main key={selectedContact?.uuid} className="app-main">
+                    {selectedContact ?
+                        (isEditing ?
+                            <ContactEditor contact={selectedContact} isNew={isNew} saveAndQuit={onSaveAndQuit} discardChanges={onDiscardChanges} />
+                        :
+                            <ContactOverview contact={selectedContact} edit={onEdit} handleDelete={onDelete} />
+                        )
+                    :
+                        (contacts.length != 0 &&
+                            <div className="app-selectmsg">Select a contact on the left to display it</div>
+                        )
+                    }
+                </main>
+                {showDiscardDialog &&
+                    <Dialog buttons={<>
+                        <button className="btn btn-red" onClick={onConfirmDiscard}>Confirm</button>
+                        <button className="btn" onClick={onCancelDiscard}>Cancel</button>
+                    </>}>
+                        <p className="no-select">When you close the editor without saving, your changes and additions will be lost!</p>
+                    </Dialog>
+                }
+                {showDeleteDialog &&
+                    <Dialog buttons={<>
+                        <button className="btn btn-red" onClick={onConfirmDelete}>Confirm</button>
+                        <button className="btn" onClick={onCancelDelete}>Cancel</button>
+                    </>}>
+                        <p className="no-select">Are you sure you really want do delete <strong>{selectedContact?.firstName} {selectedContact?.lastName}</strong>? This action cannot be undone!</p>
+                    </Dialog>
+                }
+                {showNameWarning &&
+                    <Dialog buttons={
+                        <button className="btn" onClick={onOkayNameWarning}>Okay</button>
+                    }>
+                        <p className="no-select">The contact's name may not be empty.</p>
+                    </Dialog>
                 }
             </div>
         </div>
@@ -68,11 +160,8 @@ export default function App() {
 
 ## TODO
 
-* refactor logic in App component
-* when adding a new contact, only make it appear in the list after saving it
 * vCard import/export
 * profile pics
-* prevent the user from saving a contact with empty name
 * if the user leaves a field from the general section empty, display "n/a" in the contact overview
 
 */
