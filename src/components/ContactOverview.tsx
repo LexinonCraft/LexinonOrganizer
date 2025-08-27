@@ -2,6 +2,13 @@ import { addressTypes, emailAddressTypes, phoneNumberTypes, urlTypes, type Conta
 import "../styles/ContactOverview.css"
 import ContactOverviewCategory from "./ContactOverviewCategory"
 
+function makeOptional(value: string) {
+    if (value.trim().length == 0)
+        return <i>N/A</i>
+    else
+        return value
+}
+
 interface Props {
     contact: Contact | undefined
     edit: () => void
@@ -21,19 +28,19 @@ export default function ContactOverview({ contact, edit, handleDelete }: Props) 
                         <div className="coverw-general-other">
                             <div className="coverw-general-other-other">
                                 <div className="coverw-general-other-other-entry">
-                                    <strong className="no-select">Group</strong> <span>{contact.group}</span>
+                                    <strong className="no-select">Group</strong> <span>{makeOptional(contact.group)}</span>
                                 </div>
                                 <div className="coverw-general-other-other-entry">
-                                    <strong className="no-select">Pronouns</strong> <span>{contact.pronouns}</span>
+                                    <strong className="no-select">Pronouns</strong> <span>{makeOptional(contact.pronouns)}</span>
                                 </div>
                                 <div className="coverw-general-other-other-entry">
-                                    <strong className="no-select">Birthday</strong> <span>{contact.birthday}</span>
+                                    <strong className="no-select">Birthday</strong> <span>{makeOptional(contact.birthday)}</span>
                                 </div>
                             </div>
                             <div className="coverw-general-other-note">
                                 <strong className="no-select">Note</strong><br />
                                 <p>
-                                    {contact.note}
+                                    {makeOptional(contact.note)}
                                 </p>
                             </div>
                         </div>
