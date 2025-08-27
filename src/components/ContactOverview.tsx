@@ -1,4 +1,4 @@
-import { addressTypes, emailAddressTypes, phoneNumberTypes, urlTypes, type Contact } from "../logic"
+import { addressTypes, emailAddressTypes, phoneNumberTypes, urlTypes, type Contact, exportContact } from "../logic"
 import "../styles/ContactOverview.css"
 import ContactOverviewCategory from "./ContactOverviewCategory"
 
@@ -72,6 +72,7 @@ export default function ContactOverview({ contact, edit, handleDelete }: Props) 
                     </div>
                     <div className="coverw-actions">
                         <button className="btn" onClick={edit}>Edit</button>
+                        <button className="btn" onClick={() => exportContact(contact)}>Export as vCard</button>
                         <button className="btn btn-red" onClick={handleDelete}>Delete</button>
                     </div>
                 </>
