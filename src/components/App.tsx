@@ -163,5 +163,7 @@ export default function App() {
 * vCard import/export
 * profile pics
 * if the user leaves a field from the general section empty, display "n/a" in the contact overview
+* make the app mobile-friendly
+* filter/sort function
 
 */
