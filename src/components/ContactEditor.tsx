@@ -44,65 +44,65 @@ export default function ContactEditor({ contact, isNew, saveAndQuit, discardChan
                     </div>
                 </div>
             </div>
-            <ContactEditorCategory name="Phone numbers" list={tempContact.phoneNumbers} entryClass="cedit-simple-entry" displayEntry={phoneNumber => <>
-                <select value={phoneNumber.phoneNumberType} onChange={e => setTempContact({...tempContact, phoneNumbers: tempContact.phoneNumbers.map(otherPhoneNumber => phoneNumber == otherPhoneNumber ? {...phoneNumber, phoneNumberType: e.target.value as PhoneNumberType} : otherPhoneNumber)})}>
+            <ContactEditorCategory name="Phone numbers" list={tempContact.phoneNumbers} setList={phoneNumbers => setTempContact({...tempContact, phoneNumbers: phoneNumbers})} entryClass="cedit-simple-entry" displayEntry={(phoneNumber, setPhoneNumber, deletePhoneNumber) => <>
+                <select value={phoneNumber.phoneNumberType} onChange={e => setPhoneNumber({...phoneNumber, phoneNumberType: e.target.value as PhoneNumberType})}>
                     {Object.keys(phoneNumberTypes).map(phoneNumberType =>
                         <option key={phoneNumberType} value={phoneNumberType}>{phoneNumberTypes[phoneNumberType]}</option>
                     )}
                 </select>
-                <input type="text" placeholder="123456789" value={phoneNumber.phoneNumber} onChange={e => setTempContact({...tempContact, phoneNumbers: tempContact.phoneNumbers.map(otherPhoneNumber => phoneNumber == otherPhoneNumber ? {...phoneNumber, phoneNumber: e.target.value} : otherPhoneNumber)})} />
-                <button className="btn btn-red" onClick={() => setTempContact({...tempContact, phoneNumbers: tempContact.phoneNumbers.filter(otherPhoneNumber => phoneNumber != otherPhoneNumber)})}>Delete</button>
-            </>} onAdd={() => setTempContact({...tempContact, phoneNumbers: [...tempContact.phoneNumbers, new PhoneNumber()]})} />
-            <ContactEditorCategory name="Email addresses" list={tempContact.emailAddresses} entryClass="cedit-simple-entry" displayEntry={emailAddress => <>
-                <select value={emailAddress.emailAddressType} onChange={e => setTempContact({...tempContact, emailAddresses: tempContact.emailAddresses.map(otherEmailAddress => emailAddress == otherEmailAddress ? {...emailAddress, emailAddressType: e.target.value as EmailAddressType} : otherEmailAddress)})}>
+                <input type="text" placeholder="123456789" value={phoneNumber.phoneNumber} onChange={e => setPhoneNumber({...phoneNumber, phoneNumber: e.target.value})} />
+                <button className="btn btn-red" onClick={deletePhoneNumber}>Delete</button>
+            </>} newInstance={() => new PhoneNumber()} />
+            <ContactEditorCategory name="Email addresses" list={tempContact.emailAddresses} setList={emailAddresses => setTempContact({...tempContact, emailAddresses: emailAddresses})} entryClass="cedit-simple-entry" displayEntry={(emailAddress, setEmailAddress, deleteEmailAddress) => <>
+                <select value={emailAddress.emailAddressType} onChange={e => setEmailAddress({...emailAddress, emailAddressType: e.target.value as EmailAddressType})}>
                     {Object.keys(emailAddressTypes).map(emailAddressType =>
                         <option key={emailAddressType} value={emailAddressType}>{emailAddressTypes[emailAddressType]}</option>
                     )}
                 </select>
-                <input type="text" placeholder="pre.sur@email.com" value={emailAddress.emailAddress} onChange={e => setTempContact({...tempContact, emailAddresses: tempContact.emailAddresses.map(otherEmailAddress => emailAddress == otherEmailAddress ? {...emailAddress, emailAddress: e.target.value} : otherEmailAddress)})} />
-                <button className="btn btn-red" onClick={() => setTempContact({...tempContact, emailAddresses: tempContact.emailAddresses.filter(otherEmailAddress => emailAddress != otherEmailAddress)})}>Delete</button>
-            </>} onAdd={() => setTempContact({...tempContact, emailAddresses: [...tempContact.emailAddresses, new EmailAddress()]})} />
-            <ContactEditorCategory name="URLs" list={tempContact.urls} entryClass="cedit-simple-entry" displayEntry={url => <>
-                <select value={url.urlType} onChange={e => setTempContact({...tempContact, urls: tempContact.urls.map(otherUrl => url == otherUrl ? {...url, urlType: e.target.value as UrlType} : otherUrl)})}>
+                <input type="text" placeholder="pre.sur@email.com" value={emailAddress.emailAddress} onChange={e => setEmailAddress({...emailAddress, emailAddress: e.target.value})} />
+                <button className="btn btn-red" onClick={deleteEmailAddress}>Delete</button>
+            </>} newInstance={() => new EmailAddress()} />
+            <ContactEditorCategory name="URLs" list={tempContact.urls} setList={urls => setTempContact({...tempContact, urls: urls})} entryClass="cedit-simple-entry" displayEntry={(url, setUrl, deleteUrl) => <>
+                <select value={url.urlType} onChange={e => setUrl({...url, urlType: e.target.value as UrlType})}>
                     {Object.keys(urlTypes).map(urlType =>
                         <option key={urlType} value={urlType}>{urlTypes[urlType]}</option>
                     )}
                 </select>
-                <input type="text" placeholder="www.example.com" value={url.url} onChange={e => setTempContact({...tempContact, urls: tempContact.urls.map(otherUrl => url == otherUrl ? {...url, url: e.target.value} : otherUrl)})} />
-                <button className="btn btn-red" onClick={() => setTempContact({...tempContact, urls: tempContact.urls.filter(otherUrl => url != otherUrl)})}>Delete</button>
-            </>} onAdd={() => setTempContact({...tempContact, urls: [...tempContact.urls, new Url()]})} />
-            <ContactEditorCategory name="Addresses" list={tempContact.address} entryClass="cedit-address-entry" displayEntry={address => <>
+                <input type="text" placeholder="www.example.com" value={url.url} onChange={e => setUrl({...url, url: e.target.value})} />
+                <button className="btn btn-red" onClick={deleteUrl}>Delete</button>
+            </>} newInstance={() => new Url()} />
+            <ContactEditorCategory name="Addresses" list={tempContact.address} setList={addresses => setTempContact({...tempContact, address: addresses})} entryClass="cedit-address-entry" displayEntry={(address, setAddress, deleteAddress) => <>
                 <div className="cedit-address-fields">
                     <label htmlFor={"cedit-address-type-" + address.uuid}>Type</label>
-                    <select id={"cedit-address-type-" + address.uuid} value={address.addressType} onChange={e => setTempContact({...tempContact, address: tempContact.address.map(otherAddress => address == otherAddress ? {...address, addressType: e.target.value as AddressType} : otherAddress)})}>
+                    <select id={"cedit-address-type-" + address.uuid} value={address.addressType} onChange={e => setAddress({...address, addressType: e.target.value as AddressType})}>
                         {Object.keys(addressTypes).map(addressType =>
                             <option key={addressType} value={addressType}>{addressTypes[addressType]}</option>
                         )}
                     </select>
                     <label htmlFor={"cedit-address-street-" + address.uuid}>Street</label>
-                    <input id={"cedit-address-street-" + address.uuid} type="text" placeholder="Herrenstein" value={address.street} onChange={e => setTempContact({...tempContact, address: tempContact.address.map(otherAddress => address == otherAddress ? {...address, street: e.target.value} : otherAddress)})} />
+                    <input id={"cedit-address-street-" + address.uuid} type="text" placeholder="Herrenstein" value={address.street} onChange={e => setAddress({...address, street: e.target.value})} />
                     <label htmlFor={"cedit-address-housenumber-" + address.uuid}>House number</label>
-                    <input id={"cedit-address-housenumber-" + address.uuid} type="text" placeholder="11" value={address.houseNumber} onChange={e => setTempContact({...tempContact, address: tempContact.address.map(otherAddress => address == otherAddress ? {...address, houseNumber: e.target.value} : otherAddress)})} />
+                    <input id={"cedit-address-housenumber-" + address.uuid} type="text" placeholder="11" value={address.houseNumber} onChange={e => setAddress({...address, houseNumber: e.target.value})} />
                     <label htmlFor={"cedit-address-extension-" + address.uuid}>Address extension</label>
-                    <input id={"cedit-address-extension-" + address.uuid} type="text" placeholder="Right house" value={address.addressExtension} onChange={e => setTempContact({...tempContact, address: tempContact.address.map(otherAddress => address == otherAddress ? {...address, addressExtension: e.target.value} : otherAddress)})} />
+                    <input id={"cedit-address-extension-" + address.uuid} type="text" placeholder="Right house" value={address.addressExtension} onChange={e => setAddress({...address, addressExtension: e.target.value})} />
                     <label htmlFor={"cedit-address-zip-" + address.uuid}>Zip code</label>
-                    <input id={"cedit-address-zip-" + address.uuid} type="text" placeholder="48317" value={address.zipCode} onChange={e => setTempContact({...tempContact, address: tempContact.address.map(otherAddress => address == otherAddress ? {...address, zipCode: e.target.value} : otherAddress)})} />
+                    <input id={"cedit-address-zip-" + address.uuid} type="text" placeholder="48317" value={address.zipCode} onChange={e => setAddress({...address, zipCode: e.target.value})} />
                     <label htmlFor={"cedit-address-city-" + address.uuid}>City</label>
-                    <input id={"cedit-address-city-" + address.uuid} type="text" placeholder="Drensteinfurt" value={address.city} onChange={e => setTempContact({...tempContact, address: tempContact.address.map(otherAddress => address == otherAddress ? {...address, city: e.target.value} : otherAddress)})} />
+                    <input id={"cedit-address-city-" + address.uuid} type="text" placeholder="Drensteinfurt" value={address.city} onChange={e => setAddress({...address, city: e.target.value})} />
                     <label htmlFor={"cedit-address-region-" + address.uuid}>Region</label>
-                    <input id={"cedit-address-region-" + address.uuid} type="text" placeholder="Nordrhein-Westfalen" value={address.region} onChange={e => setTempContact({...tempContact, address: tempContact.address.map(otherAddress => address == otherAddress ? {...address, region: e.target.value} : otherAddress)})} />
+                    <input id={"cedit-address-region-" + address.uuid} type="text" placeholder="Nordrhein-Westfalen" value={address.region} onChange={e => setAddress({...address, region: e.target.value})} />
                     <label htmlFor={"cedit-address-country-" + address.uuid}>Country</label>
-                    <input id={"cedit-address-country-" + address.uuid} type="text" placeholder="Germany" value={address.country} onChange={e => setTempContact({...tempContact, address: tempContact.address.map(otherAddress => address == otherAddress ? {...address, country: e.target.value} : otherAddress)})} />
+                    <input id={"cedit-address-country-" + address.uuid} type="text" placeholder="Germany" value={address.country} onChange={e => setAddress({...address, country: e.target.value})} />
                 </div>
                 <div className="cedit-address-delete">
-                    <button className="btn btn-red" onClick={() => setTempContact({...tempContact, address: tempContact.address.filter(otherAddress => address != otherAddress)})}>Delete</button>
+                    <button className="btn btn-red" onClick={deleteAddress}>Delete</button>
                 </div>
-            </>} onAdd={() => setTempContact({...tempContact, address: [...tempContact.address, new Address()]})} />
-            <ContactEditorCategory name="Social media" list={tempContact.socialMediaNames} entryClass="cedit-simple-entry" displayEntry={socialMediaName => <>
-                <input type="text" placeholder="Bluesky" value={socialMediaName.platform} onChange={e => setTempContact({...tempContact, socialMediaNames: tempContact.socialMediaNames.map(otherSocialMediaName => socialMediaName == otherSocialMediaName ? {...socialMediaName, platform: e.target.value} : otherSocialMediaName)})} />
-                <input type="text" placeholder="@lexinon.bsky.social" value={socialMediaName.name} onChange={e => setTempContact({...tempContact, socialMediaNames: tempContact.socialMediaNames.map(otherSocialMediaName => socialMediaName == otherSocialMediaName ? {...socialMediaName, name: e.target.value} : otherSocialMediaName)})} />
-                <button className="btn btn-red" onClick={() => setTempContact({...tempContact, socialMediaNames: tempContact.socialMediaNames.filter(otherSocialMediaName => socialMediaName != otherSocialMediaName)})}>Delete</button>
-            </>} onAdd={() => setTempContact({...tempContact, socialMediaNames: [...tempContact.socialMediaNames, new SocialMediaName()]})} />
+            </>} newInstance={() => new Address()} />
+            <ContactEditorCategory name="Social media" list={tempContact.socialMediaNames} setList={socialMediaNames => setTempContact({...tempContact, socialMediaNames: socialMediaNames})} entryClass="cedit-simple-entry" displayEntry={(socialMediaName, setSocialMediaName, deleteSocialMediaName) => <>
+                <input type="text" placeholder="Bluesky" value={socialMediaName.platform} onChange={e => setSocialMediaName({...socialMediaName, platform: e.target.value})} />
+                <input type="text" placeholder="@lexinon.bsky.social" value={socialMediaName.name} onChange={e => setSocialMediaName({...socialMediaName, name: e.target.value})} />
+                <button className="btn btn-red" onClick={deleteSocialMediaName}>Delete</button>
+            </>} newInstance={() => new SocialMediaName()} />
             <div className="cedit-actions">
                 <button className="btn" onClick={() => saveAndQuit(tempContact)}>Save and quit</button>
                 <button className="btn btn-red" onClick={discardChanges}>Discard changes</button>
