@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { addressNotEmpty, Contact, SocialMediaName } from "../logic"
+import { addressNotEmpty, Contact } from "../logic"
 import "../styles/App.css"
 import Sidebar from "./Sidebar"
 import ContactOverview from "./ContactOverview"
