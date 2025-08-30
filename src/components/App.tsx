@@ -6,6 +6,7 @@ import ContactOverview from "./ContactOverview"
 import ContactEditor from "./ContactEditor"
 import Dialog from "./Dialog"
 import useLocalStorage from "../hooks/useLocalStorage"
+import ImportDialog from "./ImportDialog"
 
 export default function App() {
     const [contacts, setContacts] = useLocalStorage<Contact[]>("CONTACTS", [])
@@ -16,6 +17,7 @@ export default function App() {
     const [showDeleteDialog, setShowDeleteDialog] = useState(false)
     const [showNameWarning, setShowNameWarning] = useState(false)
     const [afterDiscard, setAfterDiscard] = useState<((_: boolean) => void)>()
+    const [importDialog, setImportDialog] = useState<(_: (_: Contact) => Contact) => void>()
 
     function requestCloseEditor(): Promise<boolean> {
         return new Promise((resolve, _) => {
@@ -118,7 +120,7 @@ export default function App() {
                 <main key={selectedContact?.uuid} className="app-main">
                     {selectedContact ?
                         (isEditing ?
-                            <ContactEditor contact={selectedContact} isNew={isNew} saveAndQuit={onSaveAndQuit} discardChanges={onDiscardChanges} />
+                            <ContactEditor contact={selectedContact} isNew={isNew} saveAndQuit={onSaveAndQuit} setImportDialog={importDialog => setImportDialog(() => importDialog)} discardChanges={onDiscardChanges} />
                         :
                             <ContactOverview contact={selectedContact} edit={onEdit} handleDelete={onDelete} />
                         )
@@ -150,6 +152,9 @@ export default function App() {
                     }>
                         <p className="no-select">The contact's name may not be empty.</p>
                     </Dialog>
+                }
+                {importDialog &&
+                    <ImportDialog updateContact={importDialog} onCancel={() => setImportDialog(undefined)} />
                 }
             </div>
         </div>

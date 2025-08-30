@@ -7,10 +7,11 @@ interface Props {
     contact: Contact
     isNew: boolean
     saveAndQuit: (_: Contact) => void
+    setImportDialog: (_: (_: (_: Contact) => Contact) => void) => void
     discardChanges: () => void
 }
 
-export default function ContactEditor({ contact, isNew, saveAndQuit, discardChanges }: Props) {
+export default function ContactEditor({ contact, isNew, saveAndQuit, setImportDialog, discardChanges }: Props) {
     const [tempContact, setTempContact] = useState(contact)
 
     function handleSubmit(e: any) {
@@ -105,6 +106,7 @@ export default function ContactEditor({ contact, isNew, saveAndQuit, discardChan
             </>} newInstance={() => new SocialMediaName()} />
             <div className="cedit-actions">
                 <button className="btn" onClick={() => saveAndQuit(tempContact)}>Save and quit</button>
+                <button className="btn" onClick={() => setImportDialog(contactFun => setTempContact(oldContact => contactFun(oldContact)))}>Import vCard</button>
                 <button className="btn btn-red" onClick={discardChanges}>Discard changes</button>
             </div>
         </form>

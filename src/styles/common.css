@@ -37,6 +37,11 @@ body {
     background-color: rgb(201, 164, 164);
 }
 
+.btn-gray, .btn-gray:hover, .btn-gray:active {
+    background-color: rgb(77, 77, 77);
+    cursor: not-allowed;
+}
+
 .no-select {
     user-select: none;
 }
