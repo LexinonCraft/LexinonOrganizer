@@ -17,6 +17,8 @@
 .coverw-cat-entry {
     padding: 16px;
     overflow-wrap: break-word;
+    display: flex;
+    flex-direction: column;
 }
 
 .coverw-cat-entry-nb {

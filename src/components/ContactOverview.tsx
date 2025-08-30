@@ -38,7 +38,7 @@ export default function ContactOverview({ contact, edit, handleDelete }: Props) 
                                 </div>
                             </div>
                             <div className="coverw-general-other-note">
-                                <strong className="no-select">Note</strong><br />
+                                <strong className="no-select">Note</strong>
                                 <p>
                                     {makeOptional(contact.note)}
                                 </p>
@@ -47,26 +47,26 @@ export default function ContactOverview({ contact, edit, handleDelete }: Props) 
                     </div>
                     <div className="coverw-more">
                         <ContactOverviewCategory name="Phone numbers" list={contact.phoneNumbers} displayEntry={phoneNumber => <>
-                            <strong className="no-select">{phoneNumberTypes[phoneNumber.phoneNumberType]}</strong><br />
+                            <strong className="no-select">{phoneNumberTypes[phoneNumber.phoneNumberType]}</strong>
                             <span>{phoneNumber.phoneNumber}</span>
                         </>} />
                         <ContactOverviewCategory name="Email addresses" list={contact.emailAddresses} displayEntry={emailAddresss => <>
-                            <strong className="no-select">{emailAddressTypes[emailAddresss.emailAddressType]}</strong><br />
+                            <strong className="no-select">{emailAddressTypes[emailAddresss.emailAddressType]}</strong>
                             <span>{emailAddresss.emailAddress}</span>
                         </>} />
                         <ContactOverviewCategory name="URLs" list={contact.urls} displayEntry={url => <>
-                            <strong className="no-select">{urlTypes[url.urlType]}</strong><br />
+                            <strong className="no-select">{urlTypes[url.urlType]}</strong>
                             <span>{url.url}</span>
                         </>} />
                         <ContactOverviewCategory name="Addresses" list={contact.address} displayEntry={address => <>
-                            <strong className="no-select">{addressTypes[address.addressType]}</strong><br />
-                            <span>{address.street} {address.houseNumber}</span><br />
-                            <span>{address.addressExtension}</span><br />
-                            <span>{address.zipCode} {address.city}</span><br />
+                            <strong className="no-select">{addressTypes[address.addressType]}</strong>
+                            <span>{address.street} {address.houseNumber}</span>
+                            <span>{address.addressExtension}</span>
+                            <span>{address.zipCode} {address.city}</span>
                             <span>{address.region} {address.country}</span>
                         </>} />
                         <ContactOverviewCategory name="Social media" list={contact.socialMediaNames} displayEntry={socialMediaName => <>
-                            <strong className="no-select">{socialMediaName.platform}</strong><br />
+                            <strong className="no-select">{socialMediaName.platform}</strong>
                             <span>{socialMediaName.name}</span>
                         </>} />
                     </div>
