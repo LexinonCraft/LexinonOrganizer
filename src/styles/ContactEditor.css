@@ -104,6 +104,7 @@
     padding: 16px;
     color: gray;
     font-style: italic;
+    user-select: none;
 }
 
 .cedit-actions {
