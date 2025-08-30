@@ -1,5 +1,5 @@
 import { useState } from "react"
-import { Contact } from "../logic"
+import { addressNotEmpty, Contact, SocialMediaName } from "../logic"
 import "../styles/App.css"
 import Sidebar from "./Sidebar"
 import ContactOverview from "./ContactOverview"
@@ -56,15 +56,24 @@ export default function App() {
             return
         }
 
+        const contactCopy = contact
+
+        contactCopy.phoneNumbers = contactCopy.phoneNumbers.filter(phoneNumber => phoneNumber.phoneNumber.trim().length != 0)
+        contactCopy.emailAddresses = contactCopy.emailAddresses.filter(emailAddress => emailAddress.emailAddress.trim().length != 0)
+        contactCopy.urls = contactCopy.urls.filter(url => url.url.trim().length != 0)
+        contactCopy.address = contactCopy.address.filter(address => addressNotEmpty(address))
+        contactCopy.socialMediaNames = contactCopy.socialMediaNames.filter(socialMediaName => socialMediaName.name.trim().length != 0)
+        contactCopy.socialMediaNames = contactCopy.socialMediaNames.map(socialMediaName => socialMediaName.platform.trim().length != 0 ? socialMediaName : {...socialMediaName, platform: "Unknown"})
+
         if (isNew) {
             if (selectedContact)
-                setContacts(oldContacts => [...oldContacts, contact])
+                setContacts(oldContacts => [...oldContacts, contactCopy])
             setIsNew(false)
         } else {
             if (selectedContact)
-                setContacts(oldContacts => oldContacts.map(other => selectedContact == other ? contact : other))
+                setContacts(oldContacts => oldContacts.map(other => selectedContact == other ? contactCopy : other))
         }
-        setSelectedContact(contact)
+        setSelectedContact(contactCopy)
         setIsEditing(false)
     }
 

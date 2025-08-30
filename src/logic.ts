@@ -87,3 +87,21 @@ export class Contact {
     address: Address[] = []
     socialMediaNames: SocialMediaName[] = []
 }
+
+export function addressNotEmpty(address: Address) {
+    if (address.street.trim().length != 0)
+        return true
+    if (address.houseNumber.trim().length != 0)
+        return true
+    if (address.addressExtension.trim().length != 0)
+        return true
+    if (address.zipCode.trim().length != 0)
+        return true
+    if (address.city.trim().length != 0)
+        return true
+    if (address.region.trim().length != 0)
+        return true
+    if (address.country.trim().length != 0)
+        return true
+    return false
+}
