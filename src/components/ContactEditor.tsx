@@ -17,12 +17,38 @@ export default function ContactEditor({ contact, isNew, saveAndQuit, discardChan
         e.preventDefault()
     }
 
+    function onChangeProfilePicture() {
+        const fileUpload = document.createElement("input")
+        fileUpload.type = "file"
+        fileUpload.accept = "image/*"
+        fileUpload.onchange = () => {
+            if (!fileUpload.files || !fileUpload.files[0])
+                return
+            const reader = new FileReader()
+            reader.onload = () => setTempContact({...tempContact, profilePicture: reader.result as string})
+            reader.readAsDataURL(fileUpload.files[0])
+        }
+        fileUpload.click()
+    }
+
     return (
         <form className="cedit" onSubmit={handleSubmit}>
             <h2>{isNew ? "New" : "Edit"} contact</h2>
             <div className="cedit-section">
                 <h3>General</h3>
                 <div className="cedit-section-box">
+                    <div className="cedit-general-entry cedit-entry-nb">
+                        <label>Profile Picture</label>
+                        <div className="cedit-pic-bar">
+                            {tempContact.profilePicture ?
+                                <img className="cedit-pic" src={tempContact.profilePicture} />
+                            :
+                                <div className="cedit-pic" />
+                            }
+                            <button className="btn" onClick={onChangeProfilePicture}>Change</button>
+                            <button className="btn btn-red" onClick={() => setTempContact({...tempContact, profilePicture: undefined})}>Delete</button>
+                        </div>
+                    </div>
                     <div className="cedit-general-entry cedit-entry-nb">
                         <label htmlFor="cedit-firstname">First name</label><input id="cedit-firstname" type="text" placeholder="Max" value={tempContact.firstName} onChange={e => setTempContact({...tempContact, firstName: e.target.value})} />
                     </div>

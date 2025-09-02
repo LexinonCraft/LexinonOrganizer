@@ -22,7 +22,11 @@ export default function ContactOverview({ contact, edit, handleDelete }: Props) 
                 <>
                     <div className="coverw-general">
                         <div className="coverw-pic-box">
-                            <div className="coverw-pic" />
+                            {contact.profilePicture ?
+                                <img className="coverw-pic" src={contact.profilePicture} />
+                            :
+                                <div className="coverw-pic" />
+                            }
                         </div>
                         <div className="coverw-name">{contact.firstName} {contact.lastName}</div>
                         <div className="coverw-general-other">

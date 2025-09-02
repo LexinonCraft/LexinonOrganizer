@@ -12,7 +12,11 @@ export default function ContactCard({ contact, selected, onClick }: Props) {
         <div className="ccard" onClick={onClick}>
             <div className={"ccard-inner" + (selected ? " ccard-selected" : "")}>
                 <div className="ccard-pic-box">
-                    <div className="ccard-pic" />
+                    {contact.profilePicture ?
+                        <img className="ccard-pic" src={contact.profilePicture} />
+                    :
+                        <div className="ccard-pic" />
+                    }
                 </div>
                 <div className="ccard-details">
                         <p className="ccard-name">{contact.firstName} {contact.lastName}</p>

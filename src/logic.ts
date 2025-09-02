@@ -74,7 +74,7 @@ export class SocialMediaName {
 
 export class Contact {
     uuid: string = uuidv4()
-    // profile picture ???
+    profilePicture: string | undefined = undefined
     firstName: string = ""
     lastName: string = ""
     note: string = ""
