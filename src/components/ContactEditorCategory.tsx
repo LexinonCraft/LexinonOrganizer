@@ -9,13 +9,13 @@ interface Props<T> {
     newInstance: () => T
 }
 
-export default function ContactEditorCategory<T>({ name, list, setList, entryClass, displayEntry, newInstance }: Props<T>) {
+export default function ContactEditorCategory<T extends {uuid: string}>({ name, list, setList, entryClass, displayEntry, newInstance }: Props<T>) {
     return (
         <div className="cedit-section">
             <h3>{name}</h3>
             <div className="cedit-section-box">
                 {list.length != 0 ?
-                    list.map((entry, i) => <div className={entryClass + (i < list.length - 1 ? " cedit-entry-nb" : "")}>
+                    list.map((entry, i) => <div key={entry.uuid} className={entryClass + (i < list.length - 1 ? " cedit-entry-nb" : "")}>
                         {displayEntry(entry, newEntry => setList(list.map(other => entry == other ? newEntry : other)), () => setList(list.filter(other => entry != other)))}
                     </div>)
                 :
