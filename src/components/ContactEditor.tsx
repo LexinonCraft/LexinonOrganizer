@@ -106,7 +106,7 @@ export default function ContactEditor({ contact, isNew, saveAndQuit, setImportDi
             </>} newInstance={() => new SocialMediaName()} />
             <div className="cedit-actions">
                 <button className="btn" onClick={() => saveAndQuit(tempContact)}>Save and quit</button>
-                <button className="btn" onClick={() => setImportDialog(contactFun => setTempContact(oldContact => contactFun(oldContact)))}>Import vCard</button>
+                {/*<button className="btn" onClick={() => setImportDialog(contactFun => setTempContact(oldContact => contactFun(oldContact)))}>Import vCard</button>*/}
                 <button className="btn btn-red" onClick={discardChanges}>Discard changes</button>
             </div>
         </form>
