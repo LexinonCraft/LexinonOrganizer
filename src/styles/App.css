@@ -13,8 +13,9 @@
 
 .app {
     font-family: Roboto, Arial;
-    width: 70%;
-    min-width: 1300px;
+    width: 80%;
+    min-width: 1000px;
+    max-width: 2000px;
     margin-top: 30px;
     margin-bottom: 30px;
     background-color: white;
@@ -24,7 +25,7 @@
     display: flex;
 }
 
-@media (max-width: 1400px) {
+@media (max-width: 1700px) {
     .app {
         width: 100%;
         min-width: 0;
@@ -35,22 +36,20 @@
     }
 }
 
-.app-sidebar {
-    border-right: 0.5px solid gray;
-    width: 450px;
-}
-
 .app-main {
     flex: 1;
     overflow-y: scroll;
 }
 
 .app-selectmsg {
-    color: gray;
-    font-style: italic;
-    padding: 25px;
+    display: none;
 }
 
-h1 {
-    font-size: 50px;
+@media (min-width: 1200px) {
+    .app-selectmsg {
+        color: gray;
+        font-style: italic;
+        padding: 25px;
+        display: inherit;
+    }
 }

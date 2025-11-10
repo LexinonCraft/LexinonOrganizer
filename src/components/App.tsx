@@ -120,6 +120,10 @@ export default function App() {
         setShowNameWarning(false)
     }
 
+    function onCloseOverview() {
+        setSelectedContact(undefined)
+    }
+
     return (
         <div className="app-flex">
             <div className="app">
@@ -129,7 +133,7 @@ export default function App() {
                         (isEditing ?
                             <ContactEditor contact={selectedContact} isNew={isNew} saveAndQuit={onSaveAndQuit} discardChanges={onDiscardChanges} />
                         :
-                            <ContactOverview contact={selectedContact} edit={onEdit} handleDelete={onDelete} />
+                            <ContactOverview contact={selectedContact} edit={onEdit} handleDelete={onDelete} onClose={onCloseOverview} />
                         )
                     :
                         (contacts.length != 0 &&

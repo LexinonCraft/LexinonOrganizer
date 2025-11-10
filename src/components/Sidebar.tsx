@@ -18,7 +18,7 @@ const NEW_CONTACT = (() => {
 
 export default function({ contacts, selected, selectContact, addContact, showNewContact }: Props) {
     return (
-        <nav className="sidebar">
+        <nav className={"sidebar" + (selected ? "" : " sidebar-show")}>
             <div className="sidebar-top">
                 <h1 className="sidebar-title">Contacts</h1>
                 <button className="btn" onClick={addContact}>Add</button>

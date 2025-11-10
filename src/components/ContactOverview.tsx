@@ -13,9 +13,10 @@ interface Props {
     contact: Contact | undefined
     edit: () => void
     handleDelete: () => void
+    onClose: () => void
 }
 
-export default function ContactOverview({ contact, edit, handleDelete }: Props) {
+export default function ContactOverview({ contact, edit, handleDelete, onClose }: Props) {
     return (
         <div className="coverw">
             {contact ?
@@ -77,6 +78,7 @@ export default function ContactOverview({ contact, edit, handleDelete }: Props) 
                     <div className="coverw-actions">
                         <button className="btn" onClick={edit}>Edit</button>
                         <button className="btn btn-red" onClick={handleDelete}>Delete</button>
+                        <button className="btn coverw-close" onClick={onClose}>Close</button>
                     </div>
                 </>
             :

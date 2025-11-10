@@ -1,6 +1,11 @@
 .coverw-cat {
-    min-width: 500px;
     flex: 1;
+}
+
+@media (min-width: 1000px) {
+    .coverw-cat {
+        min-width: 500px;
+    }
 }
 
 .coverw-cat h3 {

@@ -3,22 +3,36 @@
     display: flex;
     flex-direction: column;
     gap: 25px;
-    padding: 48px;
+    padding: 24px;
     overflow-y: scroll;
 }
 
+@media (min-width: 1200px) {
+    .coverw {
+        padding: 48px;
+    }
+}
+
 .coverw-pic-box {
+    text-align: center;
+}
+
+@media (min-width: 800px) {
+    .coverw-pic-box {
+    text-align: left;
+    }
 }
 
 .coverw-pic {
     background-color: gray;
-    width: 400px;
-    height: 400px;
-    border-radius: 200px;
+    width: min(400px, 100%);
+    aspect-ratio: 1 / 1;
+    border-radius: 50%;
+    object-fit: cover;
 }
 
 .coverw-name {
-    font-size: 80px;
+    font-size: min(4.5em, 10vw);
     font-weight: bold;
 }
 
@@ -46,8 +60,15 @@
 .coverw-more {
     display: flex;
     flex-wrap: wrap;
+    flex-direction: column;
     justify-content: space-between;
     gap: 25px;
+}
+
+@media (min-width: 1000px) {
+    .coverw-more {
+        flex-direction: row;
+    }
 }
 
 .coverw-actions {
@@ -58,4 +79,10 @@
 .coverw-nothing {
     color: gray;
     font-style: italic;
+}
+
+@media (min-width: 1200px) {
+    .coverw-close {
+        display: none;
+    }
 }
