@@ -40,8 +40,13 @@
     padding: 16px;
     overflow-wrap: break-word;
     display: grid;
-    grid-template-columns: 150px 1fr;
     gap: 15px;
+}
+
+@media (min-width: 800px) {
+    .cedit-general-entry {
+        grid-template-columns: 150px 1fr;
+    }
 }
 
 .cedit label {
@@ -80,7 +85,6 @@
 .cedit-simple-entry {
     padding: 16px;
     display: grid;
-    grid-template-columns: 150px 1fr 100px;
     gap: 15px;
 }
 
@@ -93,8 +97,17 @@
 
 .cedit-address-fields {
     display: grid;
-    grid-template-columns: 150px 1fr;
     gap: 15px;
+}
+
+@media (min-width: 800px) {
+    .cedit-address-fields {
+        grid-template-columns: 150px 1fr;
+    }
+
+    .cedit-simple-entry {
+        grid-template-columns: 150px 1fr 100px;
+    }
 }
 
 .cedit-address-delete {
