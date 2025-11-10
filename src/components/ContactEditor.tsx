@@ -107,15 +107,15 @@ export default function ContactEditor({ contact, isNew, saveAndQuit, setImportDi
                         )}
                     </select>
                     <label htmlFor={"cedit-address-street-" + address.uuid}>Street</label>
-                    <input id={"cedit-address-street-" + address.uuid} type="text" placeholder="Herrenstein" value={address.street} onChange={e => setAddress({...address, street: e.target.value})} />
+                    <input id={"cedit-address-street-" + address.uuid} type="text" placeholder="Musterstraße" value={address.street} onChange={e => setAddress({...address, street: e.target.value})} />
                     <label htmlFor={"cedit-address-housenumber-" + address.uuid}>House number</label>
                     <input id={"cedit-address-housenumber-" + address.uuid} type="text" placeholder="11" value={address.houseNumber} onChange={e => setAddress({...address, houseNumber: e.target.value})} />
                     <label htmlFor={"cedit-address-extension-" + address.uuid}>Address extension</label>
                     <input id={"cedit-address-extension-" + address.uuid} type="text" placeholder="Right house" value={address.addressExtension} onChange={e => setAddress({...address, addressExtension: e.target.value})} />
                     <label htmlFor={"cedit-address-zip-" + address.uuid}>Zip code</label>
-                    <input id={"cedit-address-zip-" + address.uuid} type="text" placeholder="48317" value={address.zipCode} onChange={e => setAddress({...address, zipCode: e.target.value})} />
+                    <input id={"cedit-address-zip-" + address.uuid} type="text" placeholder="12345" value={address.zipCode} onChange={e => setAddress({...address, zipCode: e.target.value})} />
                     <label htmlFor={"cedit-address-city-" + address.uuid}>City</label>
-                    <input id={"cedit-address-city-" + address.uuid} type="text" placeholder="Drensteinfurt" value={address.city} onChange={e => setAddress({...address, city: e.target.value})} />
+                    <input id={"cedit-address-city-" + address.uuid} type="text" placeholder="Musterstadt" value={address.city} onChange={e => setAddress({...address, city: e.target.value})} />
                     <label htmlFor={"cedit-address-region-" + address.uuid}>Region</label>
                     <input id={"cedit-address-region-" + address.uuid} type="text" placeholder="Nordrhein-Westfalen" value={address.region} onChange={e => setAddress({...address, region: e.target.value})} />
                     <label htmlFor={"cedit-address-country-" + address.uuid}>Country</label>
