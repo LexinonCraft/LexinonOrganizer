@@ -179,7 +179,6 @@ export default function App() {
 ## TODO
 
 * vCard import/export
-* make the app mobile-friendly
 * filter/sort function
 * URL routing
 * compress profile pictures
